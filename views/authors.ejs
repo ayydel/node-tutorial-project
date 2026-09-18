@@ -11,8 +11,16 @@
     <title>Document</title>
   </head>
   <body>
-    <p>Author's name is <%= authorName %></p>
-    <p>Published book: <%= authorBook %></p>
-    <p>About book: <%= bookDetails %></p>
+    <div class="container">
+      <h1>Author Details</h1>
+      <div class="details">
+        <p class="name">Author's name is <%= authorName %></p>
+        <div class="book">
+          <h3>Published book: <%= authorBook %></h3>
+          <strong>About book:</strong>
+          <p>About book: <%= bookDetails %></p>
+        </div>
+      </div>
+    </div>
   </body>
 </html>

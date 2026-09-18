@@ -6,12 +6,15 @@
     <title>Document</title>
   </head>
   <body>
-    <div>
-      <p><%= userName %></p>
-      <p><%= messageDate.toDateString() %></p>
-    </div>
-    <div>
-      <p><%= messageDetail%></p>
+    <div class="container">
+      <h1>Message Details</h1>
+      <div class="details">
+        <p class="name"><%= userName %></p>
+        <p class="date"><%= messageDate.toDateString() %></p>
+      </div>
+      <div>
+        <p class="message"><%= messageDetail%></p>
+      </div>
     </div>
   </body>
 </html>
