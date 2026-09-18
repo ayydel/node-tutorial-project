@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+      <% authors.forEach(author => { %>
+        <p>Author: <%= author.name %></p>
+        <p>Book: <%= author.book %></p>
+        <p><a href="allAuthors/<%=author.id%>">See details</a></p>
+      <% })%>
+</body>
+</html>

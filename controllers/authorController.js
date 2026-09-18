@@ -14,6 +14,7 @@ async function getAuthorById(req, res, next) {
       authorName: author.name,
       authorId: authorId,
       authorBook: author.book,
+      bookDetails: author.details,
     });
   } catch (err) {
     next(err);

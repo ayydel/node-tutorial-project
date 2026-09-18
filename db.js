@@ -1,7 +1,22 @@
 const authors = [
-  { id: 1, name: "Bryan", book: "Three Blind Mice" },
-  { id: 2, name: "Christian", book: "Little Red Riding Hood" },
-  { id: 3, name: "Jason", book: "The Three Little Pigs" },
+  {
+    id: 1,
+    name: "Bryan",
+    book: "Three Blind Mice",
+    details: "Some details of the book here",
+  },
+  {
+    id: 2,
+    name: "Christian",
+    book: "Little Red Riding Hood",
+    details: "Some details of the book here",
+  },
+  {
+    id: 3,
+    name: "Jason",
+    book: "The Three Little Pigs",
+    details: "Some details of the book here",
+  },
 ];
 const messages = [
   {
@@ -28,4 +43,4 @@ async function getMessageById(messageId) {
   return messages.find((message) => message.id === messageId);
 }
 
-export { getAuthorById, getMessageById, messages };
+export { getAuthorById, getMessageById, messages, authors };

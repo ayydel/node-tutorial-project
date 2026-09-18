@@ -24,7 +24,7 @@ app.use((req, res, next) => {
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(assetsPath));
-app.use("/authors", authorRoute);
+app.use("/allAuthors", authorRoute);
 app.use("/new", newMessageRoute);
 app.use("/allMessages", messagesRoute);
 
