@@ -1,10 +1,101 @@
-:root {
-  margin: 0;
-  padding: 0;
+* {
   box-sizing: border-box;
 }
 
-main,
 body {
-  color: blue;
+  margin: 0;
+  padding: 40px 20px;
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin-bottom: 30px;
+  color: #222;
+}
+
+h2 {
+  color: #333;
+}
+
+/* =========================
+   Message / Author List
+   ========================= */
+
+.card {
+  background-color: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.card p {
+  margin: 8px 0;
+}
+
+.card strong {
+  color: #222;
+}
+
+/* =========================
+   Details Page
+   ========================= */
+
+.details {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.details .name {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.details .date {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.message-card {
+  margin-top: 10px;
+}
+
+.message {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.book {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #f9fafb;
+  border-left: 4px solid #2563eb;
+}
+
+.book h3 {
+  margin-top: 0;
+}
+
+.book p {
+  line-height: 1.6;
 }
