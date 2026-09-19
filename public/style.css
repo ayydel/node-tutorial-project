@@ -99,3 +99,23 @@ a:hover {
 .book p {
   line-height: 1.6;
 }
+
+.flex-column {
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.flex-column > input,
+button {
+  padding: 12px 6px;
+  border: 1px solid rgb(226, 226, 226);
+  border-radius: 6px;
+  outline: none;
+}
+
+.flex-column > button {
+  padding: 10px 30px;
+}

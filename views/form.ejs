@@ -1,16 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta
+      charset="UTF-8"
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; connect-src *;"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/style.css" />
     <title>Document</title>
   </head>
   <body>
-    <form method="POST" action="/new">
-      <input type="text" name="userName" />
-      <input type="text" name="userText" />
-      <input type="text" name="messageDetail" />
-      <button>Submit</button>
-    </form>
+    <div class="container">
+      <div class="card">
+        <h3>Create new Message:</h3>
+        <form class="flex-column" method="POST" action="/new">
+          <input type="text" name="userName" placeholder="Input Name" />
+          <input type="text" name="userText" placeholder="Header text" />
+          <input type="text" name="messageDetail" placeholder="Main message" />
+          <button>Submit</button>
+        </form>
+      </div>
+    </div>
   </body>
 </html>
