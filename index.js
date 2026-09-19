@@ -6,7 +6,7 @@ import { newMessageRoute } from "./routes/new.js";
 import { messagesRoute } from "./routes/messagesRoute.js";
 
 const app = express();
-const port = 8080;
+const port = process.env.PORT || 8080;
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const assetsPath = path.join(__dirname, "public");
