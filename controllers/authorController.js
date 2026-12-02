@@ -11,15 +11,15 @@ async function getAuthors(req, res) {
 async function getAuthorById(req, res, next) {
   const { authorId } = req.params;
 
-  const author = await db.getAuthorById(Number(authorId));
+  const [author] = await db.getAuthorById(Number(authorId));
 
   try {
     if (!author) {
       throw new CustomNotFoundError("Author not found!");
     }
     res.render("authors", {
-      authorName: author.name,
-      authorId: authorId,
+      authorName: author.username,
+      authorId: author.id,
       authorBook: author.book,
       bookDetails: author.details,
     });

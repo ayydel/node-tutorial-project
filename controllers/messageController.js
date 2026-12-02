@@ -8,14 +8,14 @@ async function getMessages(req, res) {
 
 async function findMessageById(req, res, next) {
   const { messageId } = req.params;
-  const message = await db.getMessageById(messageId);
-
+  const [message] = await db.getMessageById(messageId);
+  console.log(message);
   try {
     if (!message) {
       throw new CustomNotFoundError("message not found!");
     }
     res.render("messageDetails", {
-      userName: message.user,
+      userName: message.username,
       messageDetail: message.detail,
       messageDate: message.added,
       messageId: message.id,
@@ -34,6 +34,7 @@ async function findMessageById(req, res, next) {
     await db.insertMessage(userName, userText, messageDetail);
     res.redirect("/allMessages");
   } catch (err) {
+    console.log(err)
     res.status(404).send(`Error sending the message: ${err}`);
   }
 }

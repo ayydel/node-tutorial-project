@@ -14,7 +14,7 @@
         <% messages.forEach(message => { %>
           <p>User: <%= message.username %></p>
           <p>Message: <%= message.message %></p>
-          <p>Date: <%= message.added.toDateString() %></p>
+          <p>Date: <%= message.added%></p>
           <p><a href="allMessages/<%=message.id%>">See details</a></p>
         <% })%>
       </div>

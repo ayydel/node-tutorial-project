@@ -21,7 +21,7 @@ async function getMessageById(messageId) {
 }
 
 async function insertMessage(user, message, detail) {
-    await pool.query("INSERT INTO messages (user, message, detail) VALUES ($1, $2, $3)", [user, message, detail]);
+    await pool.query("INSERT INTO messages (username, message, detail) VALUES ($1, $2, $3)", [user, message, detail]);
 };
 
 export {
