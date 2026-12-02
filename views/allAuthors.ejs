@@ -12,7 +12,7 @@
         <h1>All Authors</h1>
         <div class="card">
             <% authors.forEach(author => { %>
-              <p>Author: <%= author.name %></p>
+              <p>Author: <%= author.username %></p>
               <p>Book: <%= author.book %></p>
               <p><a href="allAuthors/<%=author.id%>">See details</a></p>
             <% })%>

@@ -1,5 +1,10 @@
-import * as db from "../db.js";
+import * as db from "../db/queries.js";
 import { CustomNotFoundError } from "../errors/CustomNotFoundError.js";
+
+async function getMessages(req, res) {
+  const messages = await db.getAllMessages();
+  res.render("allMessages", { messages });
+}
 
 async function findMessageById(req, res, next) {
   const { messageId } = req.params;
@@ -20,4 +25,21 @@ async function findMessageById(req, res, next) {
   }
 }
 
-export default findMessageById;
+ async function insertMessage(req, res) {
+  try {
+    const userName = req.body.userName;
+    const userText = req.body.userText;
+    const messageDetail = req.body.messageDetail;
+
+   await insertMessage(userName, userText, messageDetail);
+    res.redirect("/allMessages");
+  } catch (err) {
+    res.status(404).send(`Error sending the message: ${err}`);
+  }
+}
+
+export {
+  getMessages,
+  findMessageById,
+  insertMessage,
+}

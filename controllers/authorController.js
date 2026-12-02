@@ -1,5 +1,12 @@
-import * as db from "../db.js";
+import * as db from "../db/queries.js";
 import { CustomNotFoundError } from "../errors/CustomNotFoundError.js";
+
+
+async function getAuthors(req, res) {
+  const authors = await db.getAllAuthors();
+  console.log(authors);
+  res.render("allAuthors", { authors });
+}
 
 async function getAuthorById(req, res, next) {
   const { authorId } = req.params;
@@ -21,4 +28,7 @@ async function getAuthorById(req, res, next) {
   }
 }
 
-export default getAuthorById;
+export {
+  getAuthors,
+  getAuthorById
+}
