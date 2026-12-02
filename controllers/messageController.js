@@ -31,7 +31,7 @@ async function findMessageById(req, res, next) {
     const userText = req.body.userText;
     const messageDetail = req.body.messageDetail;
 
-   await insertMessage(userName, userText, messageDetail);
+    await db.insertMessage(userName, userText, messageDetail);
     res.redirect("/allMessages");
   } catch (err) {
     res.status(404).send(`Error sending the message: ${err}`);
