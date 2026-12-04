@@ -1,3 +1,4 @@
+import { validationResult, matchedData } from "express-validator";
 import * as db from "../db/queries.js";
 import { CustomNotFoundError } from "../errors/CustomNotFoundError.js";
 
@@ -26,10 +27,15 @@ async function findMessageById(req, res, next) {
 }
 
  async function insertMessage(req, res) {
+  const errors = validationResult(req)
+  if(!errors.isEmpty()) {
+    return res.status(404).render("form", {
+      title: "Message form",
+      errors: errors.array(),
+    }) 
+  }
   try {
-    const userName = req.body.userName;
-    const userText = req.body.userText;
-    const messageDetail = req.body.messageDetail;
+    const { userName, userText, messageDetail } = matchedData(req);
 
     await db.insertMessage(userName, userText, messageDetail);
     res.redirect("/allMessages");

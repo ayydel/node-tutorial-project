@@ -11,8 +11,8 @@ const SQL = `
 
     CREATE TABLE IF NOT EXISTS messages (
     id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-    username VARCHAR (200),
-    message VARCHAR (200),
+    username VARCHAR (30),
+    message VARCHAR (50),
     detail VARCHAR (300),
     added TIMESTAMPTZ DEFAULT NOW()
     );
